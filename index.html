@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>For HÍU ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #000428, #004e92);
+      font-family: Arial, sans-serif;
+    }
+
+    .heart {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(45deg, #ff4b8b, #ff0844);
+      transform: rotate(-45deg);
+      animation: beat 1s infinite;
+      box-shadow: 0 0 40px rgba(255, 0, 100, 0.8);
+      z-index: 2;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(45deg, #ff4b8b, #ff0844);
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -75px; left: 0; }
+    .heart::after { left: 75px; top: 0; }
+
+    .name {
+      position: absolute;
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      transform: rotate(45deg);
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    }
+
+    .message {
+      position: absolute;
+      bottom: 15%;
+      color: #fff;
+      font-size: 22px;
+      text-align: center;
+      text-shadow: 0 0 8px rgba(255,255,255,0.6);
+    }
+
+    .floating-heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(-45deg);
+      animation: float 6s infinite;
+      opacity: 0.8;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    .floating-heart::before { top: -10px; left: 0; }
+    .floating-heart::after { left: 10px; top: 0; }
+
+    @keyframes beat {
+      0%   { transform: rotate(-45deg) scale(1); }
+      25%  { transform: rotate(-45deg) scale(1.1); }
+      50%  { transform: rotate(-45deg) scale(1); }
+      75%  { transform: rotate(-45deg) scale(1.15); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(-45deg);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-20vh) rotate(-45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart">
+    <div class="name">HÍU</div>
+  </div>
+
+  <div class="message">Tuần sau chúng ta sẽ gặp nhau 💕</div>
+
+  <script>
+    const colors = ["#ff4b8b", "#ff84c2", "#ff0844", "#ff6ec7"];
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
